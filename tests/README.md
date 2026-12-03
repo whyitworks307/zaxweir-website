@@ -1,15 +1,9 @@
 The website is served directly as static HTML, CSS, and JavaScript. There is no package manifest, compilation, lint, or type-check command.
 
-Run the product-console regression checks with the cloud environment's existing Playwright installation and Chromium:
+Run the static-site checks with the Python standard library only:
 
 ```sh
-python3 -m http.server 8009 --bind 127.0.0.1
+python3 -m unittest discover -s tests
 ```
 
-In another terminal, from the repository root:
-
-```sh
-SITE_URL=http://127.0.0.1:8009 node tests/products-console.cjs
-```
-
-`CHROMIUM_PATH` can override `/usr/bin/chromium`. The checks exercise the local simulation, permission guards, approval invalidation, assistant synchronization, keyboard tabs, all panels at eight viewport widths, 200% text sizing, reduced motion, and the no-JavaScript fallback. They fail on browser exceptions or requests to external origins. These are browser checks, not physical-device or Safari certification.
+The checks verify the expected page set, page metadata and unique element ids, that every internal link and asset resolves, that no external executable assets are loaded, that the optional Cloudflare analytics is explicit and fail-closed, that the Agent Security Toolkit keeps its release scope (one nav tab, absent from footers, RC8 strings intact), and that the sitemap matches the page set exactly.
