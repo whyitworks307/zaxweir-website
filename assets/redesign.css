@@ -6,7 +6,7 @@
 /* The Toolkit page also loads info.css, whose pill-header rules must not apply. */
 .info-page .header-inner{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0}
 .info-page .header{border-bottom:1px solid var(--line);background:var(--bg);padding:0}
-.brand-mark{font-size:1.35rem;font-weight:800;color:var(--cyan);border:1px solid var(--border-strong);width:32px;height:32px;line-height:30px;text-align:center;letter-spacing:0;border-radius:3px}
+.brand-mark{font-size:1.35rem;font-weight:800;color:var(--accent);border:1px solid var(--border-strong);width:32px;height:32px;line-height:30px;text-align:center;letter-spacing:0;border-radius:3px}
 
 /* ---- Footer: brand line, short nav, email. No Toolkit link here, by design. ---- */
 .site-footer{border-top:1px solid var(--line);background:var(--bg-deep);color:var(--text)}
@@ -27,12 +27,12 @@
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:28px;display:flex;flex-direction:column;min-height:240px;color:var(--text)}
 .card-icon{width:52px;height:52px;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;margin-bottom:20px;background:var(--surface2);color:var(--text)}
-.card-icon svg{width:30px;height:30px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card-icon svg{width:30px;height:30px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card h2,.card h3{font-size:1.45rem;margin-bottom:8px}
 .card p{color:var(--muted);margin:0 0 18px;flex:1}
 .card .status{align-self:flex-start;margin-bottom:16px}
 .card-link{font-weight:600;border-bottom:1px solid var(--border-strong);padding-bottom:2px;align-self:flex-start}
-.card-link:hover{border-color:var(--cyan)}
+.card-link:hover{border-color:var(--accent)}
 .card-note{font-size:.85rem;color:var(--muted);margin:0}
 @media(max-width:700px){.cards{grid-template-columns:1fr}}
 
@@ -53,8 +53,8 @@
 .page-section .lead{max-width:680px}
 
 /* ---- CSS placeholder art (no approved screenshots yet) ---- */
-.art-placeholder{border:1px solid var(--border);border-radius:6px;background:linear-gradient(155deg,var(--surface-3),var(--surface));min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;padding:24px}
-.art-placeholder svg{width:56px;height:56px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.art-placeholder{border:1px solid var(--border);border-radius:6px;background:var(--surface);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;padding:24px}
+.art-placeholder svg{width:56px;height:56px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .art-placeholder span{font-size:.85rem;letter-spacing:.1em}
 .art-placeholder strong{font-size:1.25rem;color:var(--text);font-weight:600;letter-spacing:.02em}
 
@@ -79,7 +79,7 @@
 /* ---- Numbered steps (Clip Slayer, Slime Merge, ZAXWAVE) ---- */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .steps li{border-top:1px solid var(--line);padding-top:24px}
-.steps .index{color:var(--cyan);font-size:.875rem;letter-spacing:.06em;display:block;margin-bottom:14px}
+.steps .index{color:var(--accent);font-size:.875rem;letter-spacing:.06em;display:block;margin-bottom:14px}
 .steps h3{font-size:1.18rem}
 .steps p{color:var(--muted);margin-bottom:0}
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
@@ -107,7 +107,7 @@
 .qa-item:last-child{border-bottom:1px solid var(--line)}
 .qa-item summary{cursor:pointer;padding:20px 0;font-size:1.08rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .qa-item summary::-webkit-details-marker{display:none}
-.qa-item summary:after{content:"+";color:var(--cyan);font-size:1.3rem;line-height:1;flex:0 0 auto}
+.qa-item summary:after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1;flex:0 0 auto}
 .qa-item[open ] summary:after{content:"\2212"}
 .qa-item p{color:var(--muted);max-width:720px;margin:0 0 20px}
 .qa-item p:last-child{margin-bottom:24px}
@@ -115,7 +115,7 @@
 .qa-tbd{color:var(--badge-test-text)}
 
 /* ---- Slime Merge: 10-slime ladder, pure CSS (no names yet) ---- */
-.slime-ladder{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:28px;border:1px solid var(--border);border-radius:6px;background:linear-gradient(155deg,var(--surface-3),var(--surface));margin-bottom:16px}
+.slime-ladder{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:28px;border:1px solid var(--border);border-radius:6px;background:var(--surface);margin-bottom:16px}
 .slime-ladder .slime{border-radius:50%;flex:0 0 auto;border:2px solid var(--highlight)}
 .slime-ladder .slime:nth-child(1){width:22px;height:22px;background:var(--slime-teal)}
 .slime-ladder .slime:nth-child(2){width:28px;height:28px;background:var(--slime-green)}
@@ -152,3 +152,15 @@
 .privacy-list{list-style:none;margin:0 0 24px;padding:0;max-width:680px}
 .privacy-list li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
 .privacy-list li strong{color:var(--text);font-weight:600}
+
+/* ---- Pastel tiles (Card pastels, direction A): one flat pastel per card,
+   cycling sky, lime, amber, cyan — never two alike side by side. ---- */
+.montage .card:nth-child(4n+1),.cards .card:nth-child(4n+1){background:var(--tile-sky);border-color:var(--tile-sky-border)}
+.montage .card:nth-child(4n+2),.cards .card:nth-child(4n+2){background:var(--tile-lime);border-color:var(--tile-lime-border)}
+.montage .card:nth-child(4n+3),.cards .card:nth-child(4n+3){background:var(--tile-amber);border-color:var(--tile-amber-border)}
+.montage .card:nth-child(4n+4),.cards .card:nth-child(4n+4){background:var(--tile-cyan);border-color:var(--tile-cyan-border)}
+.montage .card p,.cards .card p{color:var(--tile-text)}
+.montage .card .status,.cards .card .status{background:var(--bg);color:var(--text);border-color:var(--border-strong)}
+.montage .card-icon,.cards .card-icon{background:var(--bg);border-color:var(--border-strong)}
+/* The email address is magenta (Card pastels: magenta for the logo, the email, text links). */
+.site-footer-inner .footer-email{color:var(--accent)}
