@@ -1,0 +1,156 @@
+/* ZAXWEIR redesign (Dec 2026) — shared header, footer, product cards, and page
+   patterns. Built on the tokens in assets/site.css. No external assets. */
+
+/* ---- Header: plain text links, no pill (as the redesign concept shows it). ---- */
+.header-inner{min-height:76px}
+/* The Toolkit page also loads info.css, whose pill-header rules must not apply. */
+.info-page .header-inner{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0}
+.info-page .header{border-bottom:1px solid var(--line);background:var(--bg);padding:0}
+.brand-mark{font-size:1.35rem;font-weight:800;color:var(--cyan);border:1px solid #476175;width:32px;height:32px;line-height:30px;text-align:center;letter-spacing:0;border-radius:3px}
+
+/* ---- Footer: brand line, short nav, email. No Toolkit link here, by design. ---- */
+.site-footer{border-top:1px solid var(--line);background:#050e1a}
+.site-footer-inner{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding-block:26px}
+.site-footer-inner .brand{font-size:1rem}
+.site-footer-inner .brand-line{font-size:.85rem;color:var(--muted);margin:0;padding-left:24px;border-left:1px solid #2c3d55}
+.site-footer-inner nav{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap;font-size:.85rem}
+.site-footer-inner nav a{min-height:44px;display:inline-flex;align-items:center}
+.site-footer-inner .footer-email{font-size:.85rem}
+.site-footer-inner small{font-size:.75rem;color:#b0bfd2}
+@media(max-width:700px){
+  .site-footer-inner .brand-line{border:0;padding-left:0;flex-basis:100%}
+  .site-footer-inner nav{margin-left:0;flex-basis:100%}
+  .site-footer-inner small{flex-basis:100%}
+}
+
+/* ---- Product cards + status badges ---- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.card{background:var(--surface);border:1px solid #395167;border-radius:6px;padding:28px;display:flex;flex-direction:column;min-height:240px}
+.card-icon{width:52px;height:52px;border:1px solid #395167;border-radius:8px;display:grid;place-items:center;margin-bottom:20px;background:var(--surface2)}
+.card-icon svg{width:30px;height:30px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.45rem;margin-bottom:8px}
+.card p{color:var(--muted);margin:0 0 18px;flex:1}
+.card .status{align-self:flex-start;margin-bottom:16px}
+.card-link{font-weight:600;border-bottom:1px solid #55707f;padding-bottom:2px;align-self:flex-start}
+.card-link:hover{border-color:var(--cyan)}
+.card-note{font-size:.85rem;color:var(--muted);margin:0}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+
+/* Status badge variants — same .status base from site.css. */
+.status-dev{color:#a8e8ed;background:#14303d;border-color:#476673}
+.status-test{color:#ffe1a8;background:#3a2c10;border-color:#7a5c22}
+.status-ready{color:#b8f5c8;background:#123322;border-color:#2f6b45}
+.status-idea{color:#d8c8ff;background:#241a3d;border-color:#5b4a86}
+
+/* ---- Page hero (shared by product pages) ---- */
+.page-hero{padding-block:72px 56px;border-bottom:1px solid var(--line)}
+.page-hero h1{margin-bottom:24px}
+.page-hero .lead{max-width:680px}
+.page-hero .status{margin-bottom:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.page-section{padding-block:64px}
+.page-section h2{margin-bottom:20px}
+.page-section .lead{max-width:680px}
+
+/* ---- CSS placeholder art (no approved screenshots yet) ---- */
+.art-placeholder{border:1px solid #395167;border-radius:6px;background:linear-gradient(155deg,#112b41,#0b1a2c);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;padding:24px}
+.art-placeholder svg{width:56px;height:56px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.art-placeholder span{font-size:.85rem;letter-spacing:.1em}
+.art-placeholder strong{font-size:1.25rem;color:var(--text);font-weight:600;letter-spacing:.02em}
+
+/* ---- Homepage: product montage hero ---- */
+.home-hero{padding-block:72px 64px;border-bottom:1px solid var(--line)}
+.home-hero h1{margin-bottom:24px}
+.home-hero .lead{max-width:680px}
+.montage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px;padding:0;list-style:none}
+.montage .card{min-height:260px}
+.montage .card-icon{width:60px;height:60px}
+.montage .card-icon svg{width:34px;height:34px}
+@media(max-width:700px){.montage{grid-template-columns:1fr}}
+.how-build{padding-block:64px;border-bottom:1px solid var(--line)}
+.how-build p{max-width:680px;color:var(--muted)}
+.how-build p strong{color:var(--text);font-weight:600}
+.lab-teaser{padding-block:64px}
+.lab-teaser p{max-width:680px;color:var(--muted)}
+.privacy-note{padding-block:48px;border-top:1px solid var(--line)}
+.privacy-note p{max-width:680px;color:var(--muted);margin-bottom:0}
+.privacy-note a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Numbered steps (Clip Slayer, Slime Merge, ZAXWAVE) ---- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{border-top:1px solid var(--line);padding-top:24px}
+.steps .index{color:var(--cyan);font-size:.875rem;letter-spacing:.06em;display:block;margin-bottom:14px}
+.steps h3{font-size:1.18rem}
+.steps p{color:var(--muted);margin-bottom:0}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+
+/* ---- Clip Slayer: empty demo slot (stays empty until real footage exists) ---- */
+.demo-slot{border:2px dashed #476673;border-radius:6px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:32px;margin-bottom:16px}
+.demo-slot strong{color:var(--text);font-size:1.15rem;font-weight:600}
+.demo-slot .pink-rule{width:64px;height:4px;background:#ff7ad9;border:0;border-radius:2px}
+
+/* ---- Neon accents — creator/gaming pages ONLY (Clip Slayer, ZAXWAVE) ---- */
+.neon .eyebrow{color:#ff7ad9}
+.neon .eyebrow-line{background:#ff7ad9}
+.neon .pink-accent{width:64px;height:4px;background:#ff7ad9;border:0;border-radius:2px;margin:0 0 28px}
+
+/* ---- Lab: dashed "just an idea" frame ---- */
+.idea-frame{border:2px dashed #5b4a86;border-radius:8px;padding:32px;background:#0d1226}
+.idea-frame .status{margin-bottom:16px}
+.idea-frame h3{font-size:1.6rem}
+.idea-frame p{color:var(--muted);max-width:640px}
+.idea-frame p:last-child{margin-bottom:0}
+
+/* ---- Q&A ---- */
+.qa-group{margin-bottom:48px}
+.qa-group h2{font-size:1.6rem;margin-bottom:8px}
+.qa-group>p{color:var(--muted);max-width:680px}
+.qa-item{border-top:1px solid var(--line)}
+.qa-item:last-child{border-bottom:1px solid var(--line)}
+.qa-item summary{cursor:pointer;padding:20px 0;font-size:1.08rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary:after{content:"+";color:var(--cyan);font-size:1.3rem;line-height:1;flex:0 0 auto}
+.qa-item[open ] summary:after{content:"\2212"}
+.qa-item p{color:var(--muted);max-width:720px;margin:0 0 20px}
+.qa-item p:last-child{margin-bottom:24px}
+.qa-item a{text-decoration:underline;text-underline-offset:3px}
+.qa-tbd{color:#ffe1a8}
+
+/* ---- Slime Merge: 10-slime ladder, pure CSS (no names yet) ---- */
+.slime-ladder{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:28px;border:1px solid #395167;border-radius:6px;background:linear-gradient(155deg,#112b41,#0b1a2c);margin-bottom:16px}
+.slime-ladder .slime{border-radius:50%;flex:0 0 auto;border:2px solid #ffffff22}
+.slime-ladder .slime:nth-child(1){width:22px;height:22px;background:#7ee2a8}
+.slime-ladder .slime:nth-child(2){width:28px;height:28px;background:#8fe38a}
+.slime-ladder .slime:nth-child(3){width:34px;height:34px;background:#b5e35c}
+.slime-ladder .slime:nth-child(4){width:40px;height:40px;background:#e3d45c}
+.slime-ladder .slime:nth-child(5){width:46px;height:46px;background:#f0a35c}
+.slime-ladder .slime:nth-child(6){width:52px;height:52px;background:#ef7d5c}
+.slime-ladder .slime:nth-child(7){width:58px;height:58px;background:#e85c8a}
+.slime-ladder .slime:nth-child(8){width:64px;height:64px;background:#b678f0}
+.slime-ladder .slime:nth-child(9){width:70px;height:70px;background:#6f8df0}
+.slime-ladder .slime:nth-child(10){width:78px;height:78px;background:#5cd6f0}
+.kid-rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.kid-rule li{border-top:1px solid var(--line);padding-top:20px}
+.kid-rule h3{font-size:1.15rem}
+.kid-rule p{color:var(--muted);margin-bottom:0}
+@media(max-width:700px){.kid-rule{grid-template-columns:1fr}}
+
+/* ---- Founder section (About) ---- */
+.founder-quote{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.4;letter-spacing:-.02em;max-width:760px;margin-bottom:12px}
+.founder-quote cite{display:block;font-size:.95rem;color:var(--muted);font-style:normal;margin-top:16px;letter-spacing:0}
+.founder-copy p{max-width:680px;color:var(--muted)}
+.founder-copy p strong{color:var(--text);font-weight:600}
+
+/* ---- Contact page ---- */
+.contact-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.contact-topics li{border-top:1px solid var(--line);padding-top:20px}
+.contact-topics h3{font-size:1.15rem}
+.contact-topics p{color:var(--muted);margin-bottom:0}
+@media(max-width:700px){.contact-topics{grid-template-columns:1fr}}
+.warning-box{border:1px solid #7a5c22;background:#241c0c;border-radius:6px;padding:20px 24px;color:#ffe1a8;max-width:760px}
+.warning-box p{margin:0}
+
+/* ---- Privacy page ---- */
+.privacy-list{list-style:none;margin:0 0 24px;padding:0;max-width:680px}
+.privacy-list li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.privacy-list li strong{color:var(--text);font-weight:600}
