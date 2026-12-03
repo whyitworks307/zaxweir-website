@@ -1,5 +1,5 @@
 /* ZAXWEIR About + Contact — editorial brand system, intentionally scoped.
-   Approved Homepage, ORVARDEN Products, 404, logo and shared styles unchanged. */
+   Approved Homepage, 404, logo and shared styles unchanged. */
 .info-page{--ink:#020a15;--panel:#081b2f;--light:#eff5ff;--muted:#b9c9db;--cyan:#45d7f5;--violet:#a688ff;--hairline:#294562;color:var(--light);background:var(--ink);overflow-x:clip}
 .info-page .wrap{width:min(1360px,calc(100% - 96px));margin-inline:auto}
 .info-page .header{position:relative;z-index:10;border-bottom:1px solid #1e3850;background:#030b15;padding:8px 0}
@@ -25,7 +25,7 @@
 /* Distinctive ZAXWEIR company hero: cinematic horizon plus a deliberately constructed control flow. */
 .info-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #2e4d6c}
 .info-hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 159px,#8eb7e006 160px),linear-gradient(180deg,#02091520,#0209159a);opacity:.75}
-.about-hero{background:linear-gradient(90deg,#020914fb 0%,#020914e8 25%,#020914a8 52%,#02091454 88%),url("home-hero.webp") 59% 48%/cover no-repeat;background-color:#030b17}
+.about-hero{background:linear-gradient(90deg,#020914fb 0%,#020914e8 25%,#020914a8 52%,#02091454 88%);background-color:#030b17}
 .info-hero .info-hero-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(420px,.93fr);gap:62px;align-items:center;min-height:588px;padding-block:80px 72px;position:relative}
 .info-hero-copy{min-width:0;position:relative}
 .info-page .info-hero h1{font-size:clamp(3.45rem,5.4vw,5.5rem);font-weight:680;max-width:760px;margin:0 0 29px;letter-spacing:-.056em;line-height:1.04;text-wrap:balance}
@@ -186,7 +186,7 @@
 .info-lead{font-size:1rem;line-height:1.69}
 .info-actions{margin-top:25px;gap:12px}
 .info-page .info-button{padding:12px 18px;min-height:48px;gap:13px}
-.about-hero{background-image:linear-gradient(180deg,#020914ed 0%,#020914c9 44%,#02091495 100%),url("home-hero-mobile.webp");background-position:63% center}
+.about-hero{background-image:linear-gradient(180deg,#020914ed 0%,#020914c9 44%,#02091495 100%);background-position:63% center}
 .info-hero-aside{margin-top:37px;padding:25px 23px 23px}
 .info-aside-statement{font-size:clamp(1.5rem,7vw,2rem);margin:28px 0 26px}
 .info-flow-node strong{font-size:.79rem}
