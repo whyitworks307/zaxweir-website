@@ -8,17 +8,27 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://zaxweir.com"
-PAGES = {"index.html", "products.html", "security.html", "about.html", "contact.html", "privacy.html"}
+PAGES = {"index.html", "products.html", "clip-slayer.html", "zaxwave.html",
+         "zaxchat.html", "slime-merge.html", "security.html", "lab.html",
+         "qa.html", "about.html", "contact.html", "privacy.html"}
 
 
 class Inspect(HTMLParser):
+    VOID = {"meta", "link", "img", "source", "br", "hr", "input", "area",
+            "base", "col", "embed", "track", "wbr"}
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.desc, self.viewports, self.canonicals = [], [], [], [], []
         self.lang, self.titles, self.external_scripts = "", 0, []
+        # (nav aria-label, uri) for every link found inside a <nav>.
+        self.nav_links = []
+        self._stack = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag not in self.VOID:
+            self._stack.append((tag, a))
         if tag == "html":
             self.lang = a.get("lang", "")
         if tag == "title":
@@ -37,12 +47,25 @@ class Inspect(HTMLParser):
         if key and a.get(key):
             uri = a[key]
             self.links.append((tag, uri))
+            if tag == "a":
+                label = ""
+                for ancestor, ancestor_attrs in reversed(self._stack):
+                    if ancestor == "nav":
+                        label = ancestor_attrs.get("aria-label", "")
+                        break
+                self.nav_links.append((label, uri))
             executable = tag in {"script", "iframe"} or (
                 tag == "link" and any(x in a.get("rel", "").lower().split()
                                    for x in ("stylesheet", "preload", "modulepreload")))
             host = urlsplit(uri)
             if executable and host.scheme in ("http", "https") and host.netloc.lower() != "zaxweir.com":
                 self.external_scripts.append(uri)
+
+    def handle_endtag(self, tag):
+        while self._stack and self._stack[-1][0] != tag:
+            self._stack.pop()
+        if self._stack:
+            self._stack.pop()
 
 
 def resolve(owner, uri):
@@ -137,12 +160,24 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("not loaded until this analytics feature is configured", privacy)
 
     def test_security_navigation_and_release_scope(self):
+        # Owner rule (Dec 2, 2026): the Agent Security Toolkit has its own
+        # page, reached by ONE tab in the main nav — one link in the desktop
+        # nav and one in the mobile nav — and it is ABSENT from all footers.
+        # It is not linked from every page's content, and there is no
+        # per-page security-link minimum.
         for name in sorted(PAGES | {"404.html"}):
             page = self.pages[name]
             with self.subTest(page=name):
-                security_links = [uri for tag, uri in page.links
-                                  if tag == "a" and uri in ("/security.html", "security.html")]
-                self.assertGreaterEqual(len(security_links), 2, "Security should appear in navigation")
+                def security_count(label):
+                    return sum(1 for nav_label, uri in page.nav_links
+                               if nav_label == label
+                               and uri in ("/security.html", "security.html"))
+                self.assertEqual(security_count("Main"), 1,
+                                 "Toolkit tab missing or duplicated in desktop nav")
+                self.assertEqual(security_count("Mobile"), 1,
+                                 "Toolkit tab missing or duplicated in mobile nav")
+                self.assertEqual(security_count("Footer"), 0,
+                                 "Toolkit must not appear in the footer")
         html = (ROOT / "security.html").read_text(encoding="utf-8")
         # The public security page now advertises the released Toolkit RC8.
         self.assertIn("v0.5.0rc8 public pre-release available", html)

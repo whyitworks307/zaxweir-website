@@ -1,11 +1,11 @@
-# ZAXWEIR — Privacy-first website analytics (staged)
+# ZAXWEIR — Privacy-first website analytics (live)
 
-Status: **TOKEN CONFIGURED / NOT ACTIVE** until the owner reviews and approves the branch merge and live delivery is verified.
+Status: **TOKEN CONFIGURED / LIVE ON MAIN** since November 6, 2026 (merged in PR #11). The beacon is active on zaxweir.com only, hostname-scoped, and fails closed without a valid token.
 
 ## Scope
 - Count approximate visits/page views and see popular pages / aggregate website performance.
 - No advertising trackers, cookie-based analytics, user accounts, IP logging in site code, individual visitor profiles, local storage, or fingerprinting.
-- Keep GitHub Pages, existing domain DNS, mail routing, site appearance and Personal Relay unchanged.
+- Keep GitHub Pages, existing domain DNS, mail routing, and site appearance unchanged.
 - Cloudflare receives beacon requests when the integration is enabled; see the updated privacy notice. Visitors can block analytics; counts are approximate and not historical.
 - $0 personal spend. Cloudflare Web Analytics offers a free tier.
 
@@ -13,8 +13,8 @@ Status: **TOKEN CONFIGURED / NOT ACTIVE** until the owner reviews and approves t
 1. **COMPLETED:** In Cloudflare, open https://dash.cloudflare.com/ and choose **Web Analytics**.
 2. **COMPLETED:** Select **Add a site** and enter `zaxweir.com`. It is hosted by GitHub Pages and is **not proxied through Cloudflare**. No DNS or nameserver change is required.
 3. **COMPLETED:** Under **Manage site**, copy the **JavaScript beacon site token** (normally 32 hexadecimal characters), or the complete provided snippet. This is a public, hostname-scoped Web Analytics site token, **not** a Cloudflare API key or access credential. Never paste Cloudflare API tokens/secrets into GitHub.
-4. **COMPLETED IN THIS BRANCH:** Change only the blank `CLOUDFLARE_WEB_ANALYTICS_TOKEN` in `assets/site.js` to the issued site token. The beacon loader fails closed if missing/invalid and restricts loading to `zaxweir.com` and `www.zaxweir.com`.
-5. **PENDING:** Review the updated `privacy.html` and external beacon, rerun checks below, and obtain owner approval before merge. Do not merge automatically.
+4. **COMPLETED:** Change only the blank `CLOUDFLARE_WEB_ANALYTICS_TOKEN` in `assets/site.js` to the issued site token. The beacon loader fails closed if missing/invalid and restricts loading to `zaxweir.com` and `www.zaxweir.com`.
+5. **COMPLETED:** The owner approved the merge (PR #11, November 6, 2026). The token is live on the production branch and the beacon is active on zaxweir.com.
 
 ## Verification
 - `python -m unittest discover -s tests -p 'test_*.py' -v`
@@ -29,7 +29,7 @@ Status: **TOKEN CONFIGURED / NOT ACTIVE** until the owner reviews and approves t
 - Website repository: `whyitworks307/zaxweir-website`, GitHub Pages.
 - Domain `zaxweir.com` currently resolves directly to GitHub Pages addresses, not a Cloudflare-proxied origin.
 - Privacy notice is updated to describe conditional aggregate analytics before activation.
-- **The site token is configured only on the feature branch. The production branch has no analytics beacon; no analytics are being collected by this integration yet.**
+- **The site token is live on the production branch (main) since November 6, 2026. The analytics beacon is active on zaxweir.com; no analytics are collected from local staging or other hosts.**
 
 Cloudflare official setup reference:
 https://developers.cloudflare.com/web-analytics/get-started/
