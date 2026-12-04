@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://zaxweir.com"
 PAGES = {"index.html", "products.html", "clip-slayer.html", "zaxwave.html",
-         "slime-merge.html", "security.html", "project-co-op.html", "lab.html",
+         "slime-merge.html", "security.html", "lab.html",
          "qa.html", "about.html", "contact.html", "privacy.html"}
 
 
