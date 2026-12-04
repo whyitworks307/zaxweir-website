@@ -1,0 +1,15 @@
+/* Clip Slayer page — matches the approved app look (Dec 4, 2026): Chakra Petch
+   display face, Rajdhani body, dark navy ground, cyan + pink accents.
+   Scoped to body.clip-slayer so the rest of the site keeps direction C.
+   App tokens come from the approved dashboard redesign; the line/border
+   tones are navy steps derived from its panel colours. Self-hosted fonts —
+   no third-party font loads. */
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/chakrapetch-600.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/chakrapetch-700.woff2") format("woff2")}
+@font-face{font-family:"Rajdhani";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/rajdhani-400.woff2") format("woff2")}
+@font-face{font-family:"Rajdhani";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/rajdhani-500.woff2") format("woff2")}
+@font-face{font-family:"Rajdhani";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/rajdhani-600.woff2") format("woff2")}
+@font-face{font-family:"Rajdhani";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/rajdhani-700.woff2") format("woff2")}
+body.clip-slayer{--bg:#06060c;--bg-deep:#06060c;--surface:#0e0e1a;--surface2:#121222;--surface-3:#171728;--text:#f4f4fa;--text-bright:#f4f4fa;--text-dim:#a2a2ba;--muted:#a2a2ba;--text-ghost:#6d6d88;--line:#232338;--border:#2c2c44;--border-strong:#3a3a58;--cyan:#1fe0ff;--cyan-bright:#5ff0ff;--sky:#5ff0ff;--blue:#5ff0ff;--pink:#ff3d8a;--badge-dev-text:#1fe0ff;--badge-dev-bg:#04121a;--badge-dev-border:#0fb8d8;--font:Rajdhani,"Segoe UI",Arial,sans-serif;--display:"Chakra Petch","Segoe UI",Arial,sans-serif}
+/* The app has no candy title blocks — headings carry the display face in plain text. */
+body.clip-slayer .page-hero h1,body.clip-slayer .page-section h2{background:transparent;color:var(--text);padding:0}
