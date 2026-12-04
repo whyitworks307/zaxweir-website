@@ -15,7 +15,7 @@ color-scheme:dark;
 /* Accents */
 --cyan:#93f1f7;--cyan-bright:#c8f8fb;--sky:#b9e2ff;--blue:#b9e2ff;--pink:#ff7ad9;
 /* Candy pastels — the only flat colour on the site; one per title block */
---candy-mint:#9ae187;--candy-cyan:#93f1f7;--candy-lemon:#f3ea7a;--candy-orange:#fbb65c;--candy-sky:#b9e2ff;
+--candy-cyan:#93f1f7;--candy-lemon:#f3ea7a;--candy-orange:#fbb65c;--candy-sky:#b9e2ff;
 --ink-on-candy:#000000;
 /* Shadows, scrims and glows */
 --shadow:#0008;--highlight:#ffffff20;--scrim-solid:#000000;--scrim-fade:#000000d9;--scrim-space:#00000026;
@@ -31,15 +31,13 @@ color-scheme:dark;
 --font:Onest,"Segoe UI",Arial,sans-serif;--display:Anybody,Onest,"Segoe UI",Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:6rem;overflow-x:clip}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums}a{color:inherit;text-decoration:none}a:hover{color:var(--cyan)}button,summary,a{-webkit-tap-highlight-color:transparent}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:2px}a:active{color:var(--cyan)}.button:active{transform:translateY(0)}main:focus{outline:none}::selection{background:var(--cyan);color:var(--bg)}.wrap{width:min(1232px,calc(100% - 112px));margin-inline:auto}.header{border-bottom:1px solid var(--line);background:var(--bg)}.header-inner{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:2rem}.brand{display:inline-flex;align-items:center;gap:12px;font-size:1.12rem;font-weight:700;letter-spacing:.14em}.brand-mark{font-size:1.35rem;font-weight:800;color:var(--cyan);border:1px solid var(--border-strong);width:32px;height:32px;line-height:30px;text-align:center;letter-spacing:0;border-radius:3px}.desktop-nav{display:flex;gap:36px;align-items:center}.desktop-nav a{font-size:.9rem;padding:12px 0;position:relative;color:var(--muted)}.desktop-nav a:hover,.desktop-nav a[aria-current]{color:var(--text)}.desktop-nav a[aria-current]:after{content:"";position:absolute;height:2px;background:var(--cyan);bottom:1px;left:0;right:0}.mobile-menu{display:none}.skip{position:fixed;top:-100px;left:20px;padding:12px 20px;background:var(--cyan);color:var(--bg);z-index:10}.skip:focus{top:12px;color:var(--bg)}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--display);font-stretch:120%;font-weight:800;line-height:1.09;letter-spacing:-.04em}h1,h2{text-wrap:balance}h1{font-stretch:125%;font-size:clamp(3rem,5.8vw,5.3rem);margin-bottom:36px;max-width:1100px}
 /* Candy title blocks — "The arcade at night": one solid pastel block behind
    each title, a new pastel per section as you go down the page. */
-main>section:nth-of-type(5n+1){--title-candy:var(--candy-mint)}
-main>section:nth-of-type(5n+2){--title-candy:var(--candy-cyan)}
-main>section:nth-of-type(5n+3){--title-candy:var(--candy-lemon)}
-main>section:nth-of-type(5n+4){--title-candy:var(--candy-orange)}
-main>section:nth-of-type(5n+5){--title-candy:var(--candy-sky)}
+main>section:nth-of-type(4n+1){--title-candy:var(--candy-cyan)}
+main>section:nth-of-type(4n+2){--title-candy:var(--candy-lemon)}
+main>section:nth-of-type(4n+3){--title-candy:var(--candy-orange)}
+main>section:nth-of-type(4n+4){--title-candy:var(--candy-sky)}
 .page-hero h1,.page-section h2,.qa-group h2,.how-build h2,.lab-teaser h2,.privacy-note h2,.idea-frame h2,.security-overview h2,.security-principle-band h2,.security-release h2,.security-contact h2,.security-areas h3{background:var(--title-candy,var(--candy-lemon));color:var(--ink-on-candy);width:fit-content;max-width:100%;padding:.03em .3em .05em}
 /* Inline candy highlight — one word at a time (home hero). */
 .hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .18em}
-.hl-mint{background:var(--candy-mint);color:var(--ink-on-candy)}
 .hl-cyan{background:var(--candy-cyan);color:var(--ink-on-candy)}
 .hl-lemon{background:var(--candy-lemon);color:var(--ink-on-candy)}
 .hl-orange{background:var(--candy-orange);color:var(--ink-on-candy)}

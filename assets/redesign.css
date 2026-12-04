@@ -36,11 +36,10 @@
 /* Staggered rows: every other row steps in. */
 .montage .card:nth-child(even),.cards .card:nth-child(even){margin-left:clamp(0px,4vw,64px)}
 /* Candy product names — a new pastel per product down the list. */
-.cards .card:nth-child(5n+1) h2,.cards .card:nth-child(5n+1) h3,.montage .card:nth-child(5n+1) h2{--card-candy:var(--candy-mint)}
-.cards .card:nth-child(5n+2) h2,.cards .card:nth-child(5n+2) h3,.montage .card:nth-child(5n+2) h2{--card-candy:var(--candy-cyan)}
-.cards .card:nth-child(5n+3) h2,.cards .card:nth-child(5n+3) h3,.montage .card:nth-child(5n+3) h2{--card-candy:var(--candy-lemon)}
-.cards .card:nth-child(5n+4) h2,.cards .card:nth-child(5n+4) h3,.montage .card:nth-child(5n+4) h2{--card-candy:var(--candy-orange)}
-.cards .card:nth-child(5n+5) h2,.cards .card:nth-child(5n+5) h3,.montage .card:nth-child(5n+5) h2{--card-candy:var(--candy-sky)}
+.cards .card:nth-child(4n+1) h2,.cards .card:nth-child(4n+1) h3,.montage .card:nth-child(4n+1) h2{--card-candy:var(--candy-cyan)}
+.cards .card:nth-child(4n+2) h2,.cards .card:nth-child(4n+2) h3,.montage .card:nth-child(4n+2) h2{--card-candy:var(--candy-lemon)}
+.cards .card:nth-child(4n+3) h2,.cards .card:nth-child(4n+3) h3,.montage .card:nth-child(4n+3) h2{--card-candy:var(--candy-orange)}
+.cards .card:nth-child(4n+4) h2,.cards .card:nth-child(4n+4) h3,.montage .card:nth-child(4n+4) h2{--card-candy:var(--candy-sky)}
 .card-icon{width:52px;height:52px;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;margin-bottom:0;background:var(--surface2);color:var(--text)}
 .card-icon svg{width:30px;height:30px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card h2,.card h3{font-size:1.45rem;margin-bottom:8px;background:var(--card-candy,var(--candy-lemon));color:var(--ink-on-candy);width:fit-content;max-width:100%;padding:.03em .3em .05em}

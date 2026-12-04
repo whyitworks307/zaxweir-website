@@ -6,7 +6,7 @@
 /* Candy-block titles: info.css sets .info-page headings white, which would
    sit unreadably on the pastel blocks — black ink wins here. */
 .security-page .security-overview h2,.security-page .security-principle-band h2,.security-page .security-release h2,.security-page .security-contact h2,.security-page .page-section h2,.security-page .security-areas h3{color:var(--ink-on-candy)}
-.security-page .security-hero h1{font-size:clamp(3.3rem,5.3vw,5.5rem);line-height:1.04;letter-spacing:-.06em;font-weight:680;margin:0 0 25px;text-wrap:balance;background:var(--title-candy,var(--candy-mint));color:var(--ink-on-candy);width:fit-content;max-width:100%;padding:.03em .3em .05em}
+.security-page .security-hero h1{font-size:clamp(3.3rem,5.3vw,5.5rem);line-height:1.04;letter-spacing:-.06em;font-weight:680;margin:0 0 25px;text-wrap:balance;background:var(--title-candy,var(--candy-cyan));color:var(--ink-on-candy);width:fit-content;max-width:100%;padding:.03em .3em .05em}
 .security-lead{font-size:clamp(1.08rem,1.6vw,1.22rem);line-height:1.75;max-width:620px;color:var(--text-bright);margin-bottom:26px}
 .security-status{display:flex;align-items:center;gap:11px;color:var(--text-bright);font-size:.81rem;font-weight:550;margin:0}
 .security-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--glow-cyan);flex-shrink:0}
