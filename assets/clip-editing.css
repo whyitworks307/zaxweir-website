@@ -167,3 +167,38 @@ body.clip-editing button:focus-visible{
   body.clip-editing .scope-box,
   body.clip-editing fieldset.consent{border:1px solid CanvasText}
 }
+
+/* ---- Portfolio example cards (Revision 02) ----
+   Click-to-play facade: nothing loads from YouTube until the visitor
+   presses play; the plain link under each card works without JS. */
+body.clip-editing .sample-card{max-width:280px;width:100%;margin-inline:auto}
+body.clip-editing .sample-frame{
+  aspect-ratio:9/16;border:1px solid var(--border-strong);border-radius:10px;
+  background:var(--surface);overflow:hidden;position:relative;
+}
+body.clip-editing .sample-play{
+  width:100%;height:100%;min-height:44px;border:0;cursor:pointer;
+  background:transparent;color:var(--text);font-family:var(--font);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+}
+body.clip-editing .sample-play-icon{
+  width:72px;height:72px;border:2px solid var(--cyan);border-radius:50%;
+  display:grid;place-items:center;
+}
+body.clip-editing .sample-play-icon:before{
+  content:"";border-style:solid;border-width:13px 0 13px 22px;
+  border-color:transparent transparent transparent var(--cyan);margin-left:6px;
+}
+body.clip-editing .sample-play-text{font-size:1rem;font-weight:600}
+body.clip-editing .sample-play:hover .sample-play-icon{background:var(--surface2)}
+body.clip-editing .sample-embed{width:100%;height:100%;border:0;display:block}
+body.clip-editing .sample-pending{
+  border-style:dashed;color:var(--muted);text-align:center;padding:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
+body.clip-editing .sample-pending strong{color:var(--text);font-size:1.15rem;line-height:1.35}
+body.clip-editing .sample-pending span{font-size:.95rem;line-height:1.55}
+body.clip-editing .sample-caption{margin:14px 0 0;color:var(--muted);line-height:1.55}
+body.clip-editing .sample-caption strong{color:var(--text)}
+body.clip-editing .sample-meta{display:block;margin-top:6px;font-size:.9rem}
+body.clip-editing .sample-meta a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}

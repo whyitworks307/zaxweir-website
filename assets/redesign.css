@@ -168,3 +168,10 @@
 .privacy-list{list-style:none;margin:0 0 24px;padding:0;max-width:680px}
 .privacy-list li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
 .privacy-list li strong{color:var(--text);font-weight:600}
+
+/* ---- Homepage: live Clip Editing service block (Revision 02) ---- */
+.service-block{margin-top:48px;padding:32px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface)}
+.service-block h2{margin:16px 0 12px;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15}
+.service-block p{margin:0;max-width:640px;color:var(--muted)}
+.service-block .hero-actions{margin-top:24px}
+@media(max-width:700px){.service-block{padding:24px 18px}.service-block .hero-actions .button{width:100%;text-align:center}}
