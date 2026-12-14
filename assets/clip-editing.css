@@ -21,12 +21,12 @@ body.clip-editing .hero-actions .button{min-height:50px}
 
 /* Visible staging notice — remove together with the noindex meta
    only after launch approval. */
-body.clip-editing .staging-note{
+body.clip-editing .launch-note{
   max-width:680px;margin:28px 0 0;padding:16px 20px;
   border:1px solid var(--badge-test-border);border-radius:6px;
   background:var(--badge-test-bg);color:var(--badge-test-text);
 }
-body.clip-editing .staging-note strong{color:var(--badge-test-text)}
+body.clip-editing .launch-note strong{color:var(--badge-test-text)}
 
 /* ---- Portfolio placeholders (no sample media yet) ---- */
 body.clip-editing .sample-grid{
