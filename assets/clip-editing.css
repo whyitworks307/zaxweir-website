@@ -1,0 +1,169 @@
+/* Clip Editing service page (private staging).
+   Scoped to body.clip-editing. Reuses the direction C tokens from
+   assets/site.css (black ground, candy pastel title blocks) and the
+   page patterns in assets/redesign.css. Fonts are the self-hosted
+   Anybody/Onest faces already declared in site.css — this file loads
+   no fonts, images, or any other asset. */
+
+body.clip-editing{
+  /* Lift muted copy from #999 to #c2c2c2 so body text clears 4.5:1
+     on both the black ground and the card surface. */
+  --muted:#c2c2c2;
+  --ce-input-bg:#0d0d0d;
+  --ce-input-border:#8a8a8a;
+  --ce-disabled-bg:#1a1a1a;
+  --ce-disabled-text:#c2c2c2;
+}
+
+/* Long button labels must wrap instead of overflowing at 320px. */
+body.clip-editing .button{white-space:normal;text-align:center}
+body.clip-editing .hero-actions .button{min-height:50px}
+
+/* Visible staging notice — remove together with the noindex meta
+   only after launch approval. */
+body.clip-editing .staging-note{
+  max-width:680px;margin:28px 0 0;padding:16px 20px;
+  border:1px solid var(--badge-test-border);border-radius:6px;
+  background:var(--badge-test-bg);color:var(--badge-test-text);
+}
+body.clip-editing .staging-note strong{color:var(--badge-test-text)}
+
+/* ---- Portfolio placeholders (no sample media yet) ---- */
+body.clip-editing .sample-grid{
+  list-style:none;margin:36px 0 0;padding:0;
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+}
+body.clip-editing .sample-slot{
+  aspect-ratio:9/16;max-width:280px;width:100%;margin-inline:auto;
+  border:2px dashed var(--border-strong);border-radius:10px;
+  background:var(--surface);color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;text-align:center;padding:24px;
+}
+body.clip-editing .sample-slot .sample-kicker{
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);
+}
+body.clip-editing .sample-slot strong{color:var(--text);font-size:1.15rem;line-height:1.35}
+body.clip-editing .sample-slot span{font-size:.95rem;line-height:1.55}
+
+/* ---- Packages ---- */
+body.clip-editing .package-grid{
+  list-style:none;margin:36px 0 0;padding:0;
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+}
+body.clip-editing .package{
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  padding:28px 24px;display:flex;flex-direction:column;gap:14px;
+}
+body.clip-editing .package h3{margin:0;font-size:1.35rem}
+body.clip-editing .package .price{
+  margin:0;font-family:var(--display);font-weight:800;
+  font-size:2.4rem;line-height:1.1;color:var(--text);
+}
+body.clip-editing .package .price-note{margin:0;color:var(--muted);font-size:.95rem}
+body.clip-editing .package ul{margin:0;padding-left:1.2em;color:var(--muted)}
+body.clip-editing .package li{margin-bottom:8px}
+body.clip-editing .package li:last-child{margin-bottom:0}
+body.clip-editing .package .package-action{margin-top:auto;padding-top:10px}
+body.clip-editing .package .button{width:100%}
+body.clip-editing .checkout-note{margin:12px 0 0;color:var(--muted);font-size:.9rem;line-height:1.55}
+body.clip-editing button[disabled]{
+  background:var(--ce-disabled-bg);color:var(--ce-disabled-text);
+  border:1px solid var(--border-strong);cursor:not-allowed;
+  font-family:var(--font);font-size:.95rem;font-weight:600;
+  min-height:50px;padding:13px 24px;border-radius:4px;width:100%;
+}
+body.clip-editing .package-terms{max-width:760px;margin-top:36px;color:var(--muted)}
+body.clip-editing .package-terms strong{color:var(--text)}
+
+/* ---- Scope ---- */
+body.clip-editing .scope-grid{
+  display:grid;gap:24px;margin-top:36px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+}
+body.clip-editing .scope-box{
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  padding:28px 24px;
+}
+body.clip-editing .scope-box h3{margin-bottom:16px}
+body.clip-editing .scope-box ul{margin:0;padding-left:1.2em;color:var(--muted)}
+body.clip-editing .scope-box li{margin-bottom:10px}
+body.clip-editing .scope-box li:last-child{margin-bottom:0}
+body.clip-editing .scope-box strong{color:var(--text)}
+
+/* ---- Inquiry form (draft) ---- */
+body.clip-editing .inquiry-form{max-width:760px;margin-top:36px}
+body.clip-editing .field{margin-bottom:24px}
+body.clip-editing .field label,
+body.clip-editing .consent legend{
+  display:block;font-weight:600;color:var(--text);margin-bottom:8px;
+}
+body.clip-editing .field .hint{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+body.clip-editing .field input,
+body.clip-editing .field textarea{
+  width:100%;min-height:50px;padding:12px 14px;
+  background:var(--ce-input-bg);color:var(--text);
+  border:1px solid var(--ce-input-border);border-radius:4px;
+  font-family:var(--font);font-size:1rem;line-height:1.5;
+}
+body.clip-editing .field textarea{min-height:120px;resize:vertical}
+body.clip-editing .field input:focus-visible,
+body.clip-editing .field textarea:focus-visible,
+body.clip-editing .check input:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px;
+}
+body.clip-editing fieldset.consent{
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  padding:24px;margin:0 0 24px;
+}
+body.clip-editing .consent legend{padding:0 6px;margin-bottom:4px}
+body.clip-editing .consent .hint{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+body.clip-editing .check{
+  display:flex;align-items:flex-start;gap:12px;
+  min-height:44px;padding:10px 0;color:var(--muted);cursor:pointer;
+}
+body.clip-editing .check input{
+  flex:0 0 auto;width:24px;height:24px;margin:2px 0 0;
+  accent-color:var(--cyan);
+}
+body.clip-editing .check strong{color:var(--text)}
+body.clip-editing .form-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+body.clip-editing .form-actions button[disabled]{width:auto}
+body.clip-editing .draft-note{max-width:760px;color:var(--muted)}
+body.clip-editing .draft-note strong{color:var(--text)}
+body.clip-editing .draft-note a,
+body.clip-editing .page-section p a{
+  color:var(--cyan);text-decoration:underline;text-underline-offset:3px;
+}
+body.clip-editing .draft-note a{display:inline-flex;align-items:center;min-height:44px}
+
+/* FAQ summaries are already 44px+ via redesign.css padding; keep the
+   focus ring visible on this page too. */
+body.clip-editing summary:focus-visible,
+body.clip-editing a:focus-visible,
+body.clip-editing button:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:4px;
+}
+
+@media(max-width:700px){
+  body.clip-editing .package,
+  body.clip-editing .scope-box,
+  body.clip-editing fieldset.consent{padding:22px 18px}
+  body.clip-editing .form-actions .button,
+  body.clip-editing .form-actions button[disabled]{width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){
+  body.clip-editing *,body.clip-editing *:before,body.clip-editing *:after{
+    animation:none!important;transition:none!important;
+  }
+}
+
+@media(forced-colors:active){
+  body.clip-editing .sample-slot,
+  body.clip-editing .package,
+  body.clip-editing .scope-box,
+  body.clip-editing fieldset.consent{border:1px solid CanvasText}
+}
