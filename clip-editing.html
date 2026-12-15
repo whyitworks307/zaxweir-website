@@ -45,16 +45,40 @@
 <a class="button" href="#inquiry">Start with a free sample inquiry</a>
 <a class="button secondary" href="#packages">See packages</a>
 </div>
+<div class="hero-wave" aria-hidden="true"></div>
 <p class="launch-note"><strong>Now open:</strong> start with a free sample inquiry so we can confirm scope, footage permission, capacity, and schedule. Package checkout is below — please check in with us before paying so your slot is confirmed.</p>
 </section>
 
-<section class="wrap page-section" aria-labelledby="examples-title">
+<section class="wrap page-section" id="examples" aria-labelledby="examples-title">
 <h2 id="examples-title">Examples</h2>
-<p class="lead">Sample clips will go here once we have examples we have permission to show. Until then, these slots stay empty — we would rather show nothing than show work that is not ours to share.</p>
+<p class="lead">Portfolio examples from the ParadiseSlayer89 channel — the same kind of vertical clip we cut for clients. View counts are a December 14, 2026 audit snapshot, not a live count and not a promise of results. Nothing loads from YouTube until you press play.</p>
 <ul class="sample-grid">
-<li class="sample-slot"><span class="sample-kicker">Sample slot 1</span><strong>Example coming</strong><span>9:16 vertical clip placeholder. No sample video yet.</span></li>
-<li class="sample-slot"><span class="sample-kicker">Sample slot 2</span><strong>Example coming</strong><span>9:16 vertical clip placeholder. No sample video yet.</span></li>
-<li class="sample-slot"><span class="sample-kicker">Sample slot 3</span><strong>Example coming</strong><span>9:16 vertical clip placeholder. No sample video yet.</span></li>
+<li class="sample-card">
+<div class="sample-frame">
+<button class="sample-play" type="button" data-video-id="HIblFTaog1k" aria-label="Play example clip: TROLLHEIM — POV: bro had me running for my life (YouTube Short, 9 seconds)">
+<span class="sample-play-icon" aria-hidden="true"></span>
+<span class="sample-play-text">Play clip</span>
+</button>
+</div>
+<p class="sample-caption"><strong>TROLLHEIM</strong> — “POV: bro had me running for my life”<span class="sample-meta">ParadiseSlayer89 portfolio example · 13,751 views (Dec 14, 2026 audit snapshot) · <a href="https://youtube.com/shorts/HIblFTaog1k" rel="noopener">Watch on YouTube</a></span></p>
+</li>
+<li class="sample-card">
+<div class="sample-frame">
+<button class="sample-play" type="button" data-video-id="m3D9XlVpovs" aria-label="Play example clip: Quadrillion Carrots — Bro found a Mandrake and vacuumed it up (YouTube Short, 9 seconds)">
+<span class="sample-play-icon" aria-hidden="true"></span>
+<span class="sample-play-text">Play clip</span>
+</button>
+</div>
+<p class="sample-caption"><strong>Quadrillion Carrots</strong> — “Bro found a Mandrake and vacuumed it up”<span class="sample-meta">ParadiseSlayer89 portfolio example · 6,573 views (Dec 14, 2026 audit snapshot) · <a href="https://youtube.com/shorts/m3D9XlVpovs" rel="noopener">Watch on YouTube</a></span></p>
+</li>
+<li class="sample-card">
+<div class="sample-frame sample-pending">
+<span class="sample-kicker">ARC Raiders</span>
+<strong>Example coming</strong>
+<span>One more example is being checked before it goes up. We would rather show nothing than show work that is not cleared to share.</span>
+</div>
+<p class="sample-caption"><strong>ARC Raiders</strong> — example pending final check<span class="sample-meta">ParadiseSlayer89 portfolio example</span></p>
+</li>
 </ul>
 </section>
 
@@ -92,7 +116,7 @@
 <p class="checkout-note" id="checkout-note-single">Secure one-time checkout through Stripe. Please send an inquiry first so we confirm scope, footage permission, capacity, and schedule before you pay.</p>
 </div>
 </li>
-<li class="package">
+<li class="package package-featured">
 <h3>Four Clip Pack</h3>
 <p class="price">$60</p>
 <p class="price-note">Four clips at $15 per clip, one-time purchase.</p>
@@ -172,7 +196,7 @@
 </section>
 
 <section class="wrap page-section" id="inquiry" aria-labelledby="inquiry-title">
-<h2 id="inquiry-title">Free sample inquiry</h2>
+<h2 id="inquiry-title"><span class="inquiry-orbs" aria-hidden="true"><i></i><i></i><i></i></span>Free sample inquiry</h2>
 <p class="lead">Send a free sample inquiry with this form — it opens your email app addressed to us, ready to review and send. Never send passwords, stream keys, or payment details, here or by email.</p>
 <!-- FORM BACKEND DEPENDENCY (still open): interim mailto route only.
      A real form backend still needs (1) a chosen endpoint or mailbox
@@ -267,5 +291,48 @@
 
 </main>
 <footer class="site-footer"><div class="wrap site-footer-inner"><a class="brand" href="/" aria-label="ZAXWEIR home"><span class="brand-mark" aria-hidden="true">Z</span><span>ZAXWEIR</span></a><p class="brand-line">Technology takes your lead.</p><nav aria-label="Footer"><a href="/products.html">Products</a><a href="/lab.html">Lab</a><a href="/qa.html">Q&amp;A</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></nav><a class="footer-email" href="mailto:founder@zaxweir.com">founder@zaxweir.com</a><small>&copy; 2026 ZAXWEIR</small></div></footer>
+<script>
+// Click-to-play portfolio examples: no YouTube request happens until the
+// visitor presses play. Uses the privacy-enhanced nocookie host, and the
+// plain "Watch on YouTube" link under each card works without JavaScript.
+document.querySelectorAll(".sample-play").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + btn.dataset.videoId + "?autoplay=1&rel=0";
+    frame.title = btn.getAttribute("aria-label");
+    frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.className = "sample-embed";
+    btn.replaceWith(frame);
+    frame.focus();
+  });
+});
+
+// Decorative hero waveform (Revision 03). Bars are generated here so the
+// markup stays clean; without JavaScript the strip simply stays empty and
+// the page is unchanged. Animation is pure CSS (transform only), pauses
+// when offscreen, and is disabled by prefers-reduced-motion in the CSS.
+(function () {
+  var wave = document.querySelector(".hero-wave");
+  if (!wave) return;
+  var bars = 56;
+  for (var i = 0; i < bars; i++) {
+    var bar = document.createElement("i");
+    // Deterministic pseudo-loudness shape: calm edges, lively middle.
+    var t = i / (bars - 1);
+    var level = 0.18 + Math.sin(t * Math.PI) * 0.55 +
+      Math.abs(Math.sin(i * 1.7)) * 0.27;
+    bar.style.setProperty("--level", level.toFixed(3));
+    bar.style.setProperty("--delay", (-(i % 14) * 0.16).toFixed(2) + "s");
+    if (level > 0.86) bar.className = "hot";
+    wave.appendChild(bar);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      wave.classList.toggle("wave-paused", !entries[0].isIntersecting);
+    }).observe(wave);
+  }
+})();
+</script>
 </body>
 </html>
