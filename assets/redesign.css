@@ -175,3 +175,17 @@
 .service-block p{margin:0;max-width:640px;color:var(--muted)}
 .service-block .hero-actions{margin-top:24px}
 @media(max-width:700px){.service-block{padding:24px 18px}.service-block .hero-actions .button{width:100%;text-align:center}}
+
+/* ---- Revision 04 acceptance fixes (pre-existing layout gaps) ---- */
+/* Desktop nav overflowed ~701-830px (Contact clipped at 768). Tighten
+   spacing in that band instead of moving the mobile-menu breakpoint. */
+@media(min-width:701px) and (max-width:900px){
+  .header-inner{gap:1rem}
+  .brand{font-size:.98rem;letter-spacing:.1em}
+  .desktop-nav{gap:18px}
+  .desktop-nav a{font-size:.85rem}
+}
+/* Status badges clipped at 320px (nowrap). Allow wrap on small screens. */
+@media(max-width:480px){
+  .status{white-space:normal;text-align:left}
+}

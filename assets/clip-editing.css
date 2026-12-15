@@ -294,3 +294,15 @@ body.clip-editing .inquiry-orbs i:nth-child(3){
   body.clip-editing .inquiry-orbs,
   body.clip-editing .package:before{display:none}
 }
+
+/* Inquiry submit: match .button sizing (was unstyled 21px default). */
+body.clip-editing .form-actions button[type="submit"]{
+  display:inline-flex;min-height:50px;align-items:center;justify-content:center;
+  background:var(--cyan);color:var(--bg);padding:13px 24px;font:inherit;
+  font-weight:600;font-size:.95rem;line-height:1.5;border:1px solid var(--cyan);
+  border-radius:4px;cursor:pointer;white-space:normal;text-align:center;
+}
+body.clip-editing .form-actions button[type="submit"]:hover{background:var(--cyan-bright,var(--cyan))}
+@media(max-width:700px){
+  body.clip-editing .form-actions button[type="submit"]{width:100%}
+}
